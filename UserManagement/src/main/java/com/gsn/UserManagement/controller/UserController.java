@@ -1,63 +1,51 @@
-package com.gsn.UserManagement.controller;
+package com.gsn.usermanagement.controller;
 
 import java.util.List;
+import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.gsn.UserManagement.entity.UserEntity;
-import com.gsn.UserManagement.exceptions.ResourceNotFoundException;
-import com.gsn.UserManagement.repositories.UserRepository;
+import com.gsn.usermanagement.entity.UserEntity;
+import com.gsn.usermanagement.service.UserService;
 
-@RestController
-@RequestMapping("/api")
+@RestController 
 public class UserController {
-	@Autowired
-	private UserRepository userRepository;
-	
-	@GetMapping
-	public String greet() {
-		return "Hellow";
-	}
-	
-	@GetMapping("/userlist")
-	public List<UserEntity> getUserList(){
-		return userRepository.findAll();
-	}
-	
-	@PostMapping("/create")
-	public UserEntity createUser(@RequestBody UserEntity user) {
-		return userRepository.save(user);
-	}
-	
-	@GetMapping("/select/{id}")
-	public UserEntity selectById(@PathVariable Long id) {
-		return userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found with this id"+id));
-	}
-	
-	@PutMapping("/update/{id}")
-	public UserEntity updateUser(@RequestBody UserEntity user, @PathVariable Long id) {
-		UserEntity userData = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found with this id"+id));
-		userData.setName(user.getName());
-		userData.setMail(user.getMail());
-		return userRepository.save(userData);
-	}
-	
-	@DeleteMapping("delete/{id}")
-	public ResponseEntity<?> deleteUser(@PathVariable Long id) {
-		UserEntity userData = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found with this id"+id));
-		userRepository.delete(userData);
-		return ResponseEntity.ok().build();
-	}
-	
-	
-	
+
+    private final UserService userService;
+    
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping ("/userlist")
+    public List<UserEntity> getAllUsers() {
+        return userService.getAllUsers();
+    }
+
+    @PostMapping("/create")
+    public UserEntity createUser(@RequestBody UserEntity user) {
+        return userService.createUser(user);
+    }
+
+    @GetMapping("/find/{id}")
+    public Optional<UserEntity> findUserById(@PathVariable Integer id) {
+        return userService.findUserById(id);
+    }
+
+    @PostMapping("/update/{id}")
+    public UserEntity updateUser(@RequestBody UserEntity user, @PathVariable Integer id) {
+        return userService.updateUser(user, id);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void deleteUser(@PathVariable Integer id) {
+        userService.deleteUser(id);
+    }
+
+
 }

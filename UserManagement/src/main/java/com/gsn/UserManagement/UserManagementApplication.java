@@ -1,13 +1,13 @@
-package com.gsn.UserManagement;
+package com.gsn.usermanagement;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class UserManagementApplication {
+public class UsermanagementApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(UserManagementApplication.class, args);
+		SpringApplication.run(UsermanagementApplication.class, args);
 	}
 
 }
