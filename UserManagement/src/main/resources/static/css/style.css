@@ -1,0 +1,38 @@
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    font-weight: 600;
+    color: #212529;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: #ffffff;
+    padding: 16px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table th {
+    font-weight: 500;
+}
+
+.btn {
+    border-radius: 6px;
+}
